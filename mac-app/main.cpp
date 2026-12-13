@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class CodBo2App : public rex::app::TitleApp {
  public:
   CodBo2App() : TitleApp("codbo2", kPPCImageConfig) {
-    codbo2::PreferSynchronousShaderCompilation();
+    // CODBO2_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("CODBO2_BACKGROUND_SHADERS");
+    codbo2::ConfigureShaders(background ? *background == '1' : codbo2::kBackgroundByDefault);
   }
 
  protected:

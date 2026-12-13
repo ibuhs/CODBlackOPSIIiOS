@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class CodBo2App final : public rex::app::TitleApp {
  public:
   CodBo2App() : TitleApp("codbo2", kPPCImageConfig) {
-    codbo2::PreferSynchronousShaderCompilation();
+    codbo2::ConfigureShaders(background_shaders::Enabled(codbo2::kBackgroundByDefault));
   }
 
  protected:
